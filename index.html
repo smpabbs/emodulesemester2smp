@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeline Penyusunan E-Modul Semester 2</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .info-box {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+        
+        .info-box i {
+            color: #2196f3;
+            margin-right: 10px;
+        }
+        
+        .whatsapp-link {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-link:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .whatsapp-link i {
+            margin-right: 8px;
+        }
+        
+        .timeline-section {
+            margin: 40px 0;
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4a6491;
+        }
+        
+        .timeline-container {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            margin: 30px 0;
+        }
+        
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background-color: #4a6491;
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 30px;
+            position: relative;
+            margin: 20px 0;
+            width: 50%;
+            align-self: flex-start;
+        }
+        
+        .timeline-item:nth-child(even) {
+            align-self: flex-end;
+            justify-content: flex-start;
+            padding-left: 30px;
+            padding-right: 0;
+        }
+        
+        .timeline-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 30px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 10px solid white;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::after {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 30px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 10px solid white;
+        }
+        
+        .timeline-content h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .timeline-content h3 i {
+            margin-right: 10px;
+            color: #4a6491;
+        }
+        
+        .timeline-period {
+            display: inline-block;
+            background-color: #4a6491;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .timeline-progress {
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            border-radius: 4px;
+        }
+        
+        .progress-50 {
+            width: 50%;
+            background-color: #3498db;
+        }
+        
+        .progress-75 {
+            width: 75%;
+            background-color: #2ecc71;
+        }
+        
+        .progress-100 {
+            width: 100%;
+            background-color: #27ae60;
+        }
+        
+        .progress-0 {
+            width: 10%;
+            background-color: #95a5a6;
+        }
+        
+        .timeline-target {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .timeline-connector {
+            position: absolute;
+            right: -10px;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background-color: #4a6491;
+            border: 4px solid #f5f7fa;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-connector {
+            left: -10px;
+            right: auto;
+        }
+        
+        .team-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .subject-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .subject-header {
+            background-color: #4a6491;
+            color: white;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .subject-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .subject-table th {
+            background-color: #f1f5f9;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #2c3e50;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .subject-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .subject-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .subject-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .pj-name {
+            font-weight: bold;
+            color: #e74c3c;
+            position: relative;
+        }
+        
+        .pj-name::after {
+            content: " (PJ)";
+            font-size: 0.8rem;
+            color: #e74c3c;
+            font-weight: normal;
+        }
+        
+        .summary-table {
+            width: 100%;
+            margin-top: 50px;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .summary-table h2 {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin: 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            background-color: #4a6491;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .phase-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .phase-pre {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .phase-kickoff {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .phase-improvement {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .phase-final {
+            background-color: #27ae60;
+            color: white;
+        }
+        
+        .highlight {
+            background-color: #fff9c4;
+            padding: 3px 5px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .pj-correction-note {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            color: #155724;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline-container::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-right: 0;
+                padding-left: 70px;
+                justify-content: flex-start;
+            }
+            
+            .timeline-item:nth-child(even) {
+                padding-left: 70px;
+                padding-right: 0;
+            }
+            
+            .timeline-connector {
+                left: 20px;
+                right: auto;
+            }
+            
+            .timeline-item:nth-child(even) .timeline-connector {
+                left: 20px;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content::after {
+                left: -10px;
+                right: auto;
+                border-left: none;
+                border-right: 10px solid white;
+            }
+            
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: -10px;
+                border-right: 10px solid white;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .team-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calendar-alt"></i> Timeline Penyusunan E-Modul Semester 2</h1>
+            <p class="subtitle">Jadwal dan target penyusunan e-modul untuk semester 2 tahun ajaran 2024/2025</p>
+        </header>
+        
+        <div class="info-box">
+            <h3><i class="fas fa-info-circle"></i> Informasi Penting</h3>
+            <p>Sebelum tanggal 25 Desember 2025, semua tim penyusun diwajibkan untuk bergabung ke komuniats pembuat soal dan masuk ke grup WhatsApp sesuai mata pelajaran untuk koordinasi. Grup ini akan digunakan untuk komunikasi, pembagian informasi, dan koordinasi selama proses penyusunan.</p>
+            <a href="https://chat.whatsapp.com/LpYIUPMMtUr90OBJK5Sp3f" class="whatsapp-link" target="_blank">
+                <i class="fab fa-whatsapp"></i> Gabung Komunitas Grup WhatsApp Koordinasi
+            </a>
+        </div>
+        
+
+        
+        <div class="timeline-section">
+            <h2 class="section-title"><i class="fas fa-history"></i> Timeline Penyusunan</h2>
+            
+            <div class="timeline-container">
+                <!-- Item 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-connector"></div>
+                    <div class="timeline-content">
+                        <h3><i class="fas fa-users"></i> Pra-Penyusunan & Penyiapan Draft</h3>
+                        <span class="timeline-period">Setelah Pengumuman - 1 Januari 2026</span>
+                        <p>PJ berkoordinasi dengan komunitas penyusun untuk membagi materi. Setiap penyusun mulai menyiapkan <span class="highlight">draft awal</span> materi sesuai pembagian.</p>
+                        <p><strong>Wajib bergabung grup WhatsApp sebelum tanggal 1 Januari!</strong></p>
+                        <div class="timeline-progress">
+                            <div class="progress-bar progress-0"></div>
+                        </div>
+                        <div class="timeline-target">
+                            <span>Target:</span>
+                            <span>Draft Awal Siap</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-connector"></div>
+                    <div class="timeline-content">
+                        <h3><i class="fas fa-play-circle"></i> Workshop Intensi Penyusunan</h3>
+                        <span class="timeline-period">2 - 3 Januari 2026</span>
+                        <p>Pertemuan pengarahan sekaligus <span class="highlight">sesi Workshop Intensi penyusunan intensif</span>. Tim berkumpul untuk briefing, diskusi format, dan <strong>menyusun materi bersama secara fokus</strong>.</p>
+                        <div class="timeline-progress">
+                            <div class="progress-bar progress-50"></div>
+                        </div>
+                        <div class="timeline-target">
+                            <span>Target:</span>
+                            <span>50% Materi Selesai (3 Januari 2026)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-connector"></div>
+                    <div class="timeline-content">
+                        <h3><i class="fas fa-pencil-alt"></i> Penyempurnaan Materi</h3>
+                        <span class="timeline-period">4 Januari - 1 Februari 2026</span>
+                        <p>Penyusunan dan pengeditan dilanjutkan secara mandiri. PJ memonitor progres. Materi melalui proses penyuntingan dan penyempurnaan.</p>
+                        <div class="timeline-progress">
+                            <div class="progress-bar progress-75"></div>
+                        </div>
+                        <div class="timeline-target">
+                            <span>Target Akhir:</span>
+                            <span>75% Materi Selesai (1 Februari 2026)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-connector"></div>
+                    <div class="timeline-content">
+                        <h3><i class="fas fa-check-circle"></i> Finalisasi Lengkap</h3>
+                        <span class="timeline-period">2 Februari - 2 Maret 2026</span>
+                        <p>Penyelesaian sisa materi, penyelarasan format final, proofreading, review akhir, dan kompilasi final modul.</p>
+                        <div class="timeline-progress">
+                            <div class="progress-bar progress-100"></div>
+                        </div>
+                        <div class="timeline-target">
+                            <span>Target Akhir:</span>
+                            <span>100% Draft Final Selesai (2 Maret 2026)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="timeline-section">
+            <h2 class="section-title"><i class="fas fa-user-friends"></i> Tim Penyusun E-Modul Semester 2</h2>
+            
+            <div class="team-container">
+                <!-- SCIENCE -->
+                <div class="subject-card">
+                    <div class="subject-header">SCIENCE</div>
+                    <table class="subject-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Guru</th>
+                                <th>Level</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Ms. Risha</td><td>7</td><td>SMPII ALBISAGA</td></tr>
+                            <tr><td>Mr. Ang</td><td>7</td><td>SMPII Albiko</td></tr>
+                            <tr><td>Mr Yoggi</td><td>7</td><td>SMPII Albikra</td></tr>
+                            <tr><td>Ms Eno</td><td>8</td><td>SMPII Albikra</td></tr>
+                            <tr><td>Ms Farih</td><td>8</td><td>SMPII Boyolali</td></tr>
+                            <tr><td>Ms Piar</td><td>8</td><td>SMPII Klaten</td></tr>
+                            <tr><td>Ms Fatma</td><td>9</td><td>SMP ABBS</td></tr>
+                            <tr><td class="pj-name">Ms Binti</td><td>9</td><td>SMP ABBS</td></tr>
+                            <tr><td>Ms. Nisa</td><td>9</td><td>SMPII Albiko</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- MATH -->
+                <div class="subject-card">
+                    <div class="subject-header">MATH</div>
+                    <table class="subject-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Guru</th>
+                                <th>Level</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Ms Fhitri</td><td>7</td><td>SMPII Albikra</td></tr>
+                            <tr><td>Ms Diva</td><td>7</td><td>SMPII Yogyakarta</td></tr>
+                            <tr><td>Ms Tika</td><td>8</td><td>SMPII Albikra</td></tr>
+                            <tr><td class="pj-name">Ms Wafda</td><td>8</td><td>SMP ABBS</td></tr>
+                            <tr><td>Ms Rohmah</td><td>8</td><td>SMP ABBS</td></tr>
+                            <tr><td>Ms Robi</td><td>9</td><td>SMP ABBS</td></tr>
+                            <tr><td>Ms Dila</td><td>9</td><td>SMP ABBS</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- ICT PROGUL -->
+                <div class="subject-card">
+                    <div class="subject-header">ICT PROGUL</div>
+                    <table class="subject-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Guru</th>
+                                <th>Level</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="pj-name">Mr Ifan</td><td>7</td><td>SMP ABBS</td></tr>
+                            <tr><td>Mr Jack</td><td>7</td><td>SMP ABBS</td></tr>
+                            <tr><td>Mr Musfiq</td><td>8</td><td>SMP ABBS</td></tr>
+                            <tr><td>Mr Febri</td><td>8</td><td>SMP ABBS</td></tr>
+                            <tr><td>Ms Qisti</td><td>9</td><td>SMP ABBS</td></tr>
+                            <tr><td>Ms Lieta</td><td>9</td><td>SMP ABBS</td></tr>
+                            <tr><td>Mr Hafiz</td><td>8</td><td>SMPII Boyolali</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- JAVANESE -->
+                <div class="subject-card">
+                    <div class="subject-header">JAVANESE</div>
+                    <table class="subject-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Guru</th>
+                                <th>Level</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="pj-name">Mr Alwi</td><td>7,8</td><td>SMPII Klaten</td></tr>
+                            <tr><td>Ms Rohmah</td><td>9</td><td>SMP ABBS</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- SOCIAL -->
+                <div class="subject-card">
+                    <div class="subject-header">SOCIAL</div>
+                    <table class="subject-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Guru</th>
+                                <th>Level</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Ms Febbi</td><td>7</td><td>SMPII Albikra</td></tr>
+                            <tr><td>Ms Nui</td><td>8</td><td>SMP I Albi Ska</td></tr>
+                            <tr><td class="pj-name">Ms Khoim</td><td>9</td><td>SMP ABBS</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- CIVIC -->
+                <div class="subject-card">
+                    <div class="subject-header">CIVIC</div>
+                    <table class="subject-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Guru</th>
+                                <th>Level</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="pj-name">Ms Yona</td><td>7</td><td>SMP I Albi Ska</td></tr>
+                            <tr><td>Mr Riza</td><td>8</td><td>SMP I Albi Ska</td></tr>
+                            <tr><td>Adi Irma</td><td>9</td><td>SMP I Albi Ska</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- IFE -->
+                <div class="subject-card">
+                    <div class="subject-header">IFE</div>
+                    <table class="subject-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Guru</th>
+                                <th>Level</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Ustadz Khair</td><td>7</td><td>SMPII Boyolali</td></tr>
+                            <tr><td>Ust Syaiful</td><td>7</td><td>SMPII Klaten</td></tr>
+                            <tr><td>Us. Afi</td><td>8</td><td>SMPII Albiko</td></tr>
+                            <tr><td>Ms Sekar</td><td>8</td><td>SMPII Albikra</td></tr>
+                            <tr><td>Ust Amin</td><td>9</td><td>SMP ABBS</td></tr>
+                            <tr><td class="pj-name">Ust Yoki</td><td>9</td><td>SMP ABBS</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- SPORT -->
+                <div class="subject-card">
+                    <div class="subject-header">SPORT</div>
+                    <table class="subject-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Guru</th>
+                                <th>Level</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Mr Rizky</td><td>7</td><td>SMPI Ska</td></tr>
+                            <tr><td>Mr Arvin</td><td>8</td><td>SMP ABBS</td></tr>
+                            <tr><td>Mr. Mahen</td><td>8</td><td>SMPII Albiko</td></tr>
+                            <tr><td class="pj-name">Mr Danen</td><td>9</td><td>SMP ABBS</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- ICT NON PROGUL -->
+                <div class="subject-card">
+                    <div class="subject-header">ICT NON PROGUL</div>
+                    <table class="subject-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Guru</th>
+                                <th>Level</th>
+                                <th>Unit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="pj-name">Mr Ifan</td><td>7</td><td>SMP ABBS</td></tr>
+                            <tr><td>Mr Febri</td><td>7</td><td>SMP ABBS</td></tr>
+                            <tr><td>M Darril</td><td>8</td><td>SMPI Albi ska</td></tr>
+                            <tr><td>Ms Lieta</td><td>9</td><td>SMP ABBS</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="info-box" style="margin-top: 30px;">
+                <p><i class="fas fa-user-tie"></i> <strong>Keterangan:</strong> Nama dengan <span class="pj-name">warna merah dan tanda (PJ)</span> adalah <strong>Penanggung Jawab (PJ)</strong> untuk masing-masing mata pelajaran.</p>
+            </div>
+        </div>
+        
+        <div class="summary-table">
+            <h2><i class="fas fa-table"></i> Ringkasan Timeline Penyusunan</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Periode Waktu</th>
+                        <th>Tahap</th>
+                        <th>Aktivitas Utama</th>
+                        <th>Target & Deadline</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Setelah Pengumuman - 1 Jan 2026</strong></td>
+                        <td><span class="phase-badge phase-pre">Pra-Penyusunan</span></td>
+                        <td>Koordinasi, Pembagian Materi, Draft Awal<br><strong>Wajib join grup WhatsApp sebelum 1 Jan!</strong></td>
+                        <td>Draft Awal Siap</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2 - 3 Januari 2026</strong></td>
+                        <td><span class="phase-badge phase-kickoff">Workshop Intensi</span></td>
+                        <td>Pertemuan Pengarahan & Penyusunan Intensif Bersama</td>
+                        <td><strong>50%</strong> selesai (3 Januari 2026)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4 Jan - 1 Feb 2026</strong></td>
+                        <td><span class="phase-badge phase-improvement">Penyempurnaan</span></td>
+                        <td>Penyusunan Mandiri, Penyuntingan, Review</td>
+                        <td><strong>75%</strong> selesai (1 Februari 2026)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2 Feb - 2 Mar 2026</strong></td>
+                        <td><span class="phase-badge phase-final">Finalisasi</span></td>
+                        <td>Review Akhir, Proofreading, Kompilasi Final</td>
+                        <td><strong>100%</strong> draft final (2 Maret 2026)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <footer>
+            <p>Timeline Penyusunan E-Modul Semester 2 | Tahun Ajaran 2025/2026</p>
+
+        </footer>
+    </div>
+</body>
+</html>
